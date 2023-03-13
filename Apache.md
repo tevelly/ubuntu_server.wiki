@@ -5,7 +5,7 @@ https://ubuntu.com/tutorials/install-and-configure-apache#3-creating-your-own-we
 proučiti kako se podiže Apache Web server
 
 2. Po završetku potrebno je pokrenuti sljedeću naredbu:
-a2enmod userdir 
+a2enmod userdir
 Zatim restartati Apache web server
 
 * Naredba kako provjeriti status Apache servera:
