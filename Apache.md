@@ -6,7 +6,8 @@ proučiti kako se podiže Apache Web server
 
 2. Po završetku potrebno je pokrenuti sljedeću naredbu:
 a2enmod userdir
-Zatim restartati Apache web server
+
+3. Zatim restartati Apache web server
 
 * Naredba kako provjeriti status Apache servera:
 systemctl status apache2
