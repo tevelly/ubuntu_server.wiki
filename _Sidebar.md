@@ -1,1 +1,1 @@
-![](https://vietnix.vn/wp-content/uploads/2021/04/apache.gif)
+![](https://www.setaswall.com/wp-content/uploads/2017/06/Ubuntu-Wallpapers-43-1920-x-1200-768x480.jpg)
