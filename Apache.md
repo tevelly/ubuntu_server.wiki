@@ -8,14 +8,14 @@ proučiti kako se podiže Apache Web server
 a2enmod userdir 
 Zatim restartati Apache web server
 
-Naredba kako provjeriti status Apache servera:
+* Naredba kako provjeriti status Apache servera:
 systemctl status apache2
 
-Pokretanje Apache servera, ukoliko je neaktivan:
+* Pokretanje Apache servera, ukoliko je neaktivan:
 systemctl start apache2
 
-Zaustavljanje Apache servera, ukoliko je aktivan:
+* Zaustavljanje Apache servera, ukoliko je aktivan:
 systemctl stop apache2
 
-Restart Apache servera, ukoliko je potrebno:
+* Restart Apache servera, ukoliko je potrebno:
 systemctl restart apache2
