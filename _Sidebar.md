@@ -1,1 +1,1 @@
-![](https://www.setaswall.com/wp-content/uploads/2017/06/Ubuntu-Wallpapers-43-1920-x-1200-768x480.jpg)
+![Ubuntu-Wallpapers-800](https://user-images.githubusercontent.com/20626737/224689379-94e89f83-75cf-4ff1-b2ec-1972bd8cbab6.jpg)
