@@ -8,6 +8,8 @@ proučiti kako se podiže Apache Web server
 a2enmod userdir 
 Zatim restartati Apache web server
 
+3. Kreirati testnog korisnika i u njegovom home dir napraviti public_html dir 
+
 * Naredba kako provjeriti status Apache servera:
 systemctl status apache2
 
