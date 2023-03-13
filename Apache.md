@@ -10,3 +10,6 @@ systemctl start apache2
 
 Zaustavljanje Apache servera, ukoliko je aktivan:
 systemctl stop apache2
+
+Restart Apache servera, ukoliko je potrebno:
+systemctl restart apache2
