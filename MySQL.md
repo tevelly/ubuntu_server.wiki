@@ -1,3 +1,4 @@
 # Podizanje MySQL servera
-apt install mysql-server
 
+Na stranicama https://ubuntu.com/
+* Enterprise -> Data centre -> Ubuntu Server docs -> Reference -> Databases -> MySQL
