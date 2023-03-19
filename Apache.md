@@ -22,8 +22,13 @@ systemctl stop apache2
 systemctl restart apache2
 
 Što je Apache web server?
-Apache je najčešće korišteni web poslužitelj na Linux sustavima. Web-poslužitelji koriste se za posluživanje web-stranica koje traže klijentska računala. Klijenti obično traže i pregledavaju web-stranice pomoću aplikacija web-preglednika kao što su Firefox, Opera, Chromium ili Internet Explorer.
-Korisnici unose jedinstveni lokator resursa (URL) kako bi pokazali na web-poslužitelj pomoću potpuno kvalificiranog naziva domene (FQDN) i puta do potrebnog resursa. Na primjer, za prikaz početne stranice web-mjesta Ubuntu korisnik će unijeti samo FQDN:
+Apache je najčešće korišteni web poslužitelj na Linux sustavima.
+Web-poslužitelji koriste se za posluživanje web-stranica koje traže klijentska računala.
+Klijenti obično traže i pregledavaju web-stranice pomoću aplikacija web-preglednika kao što su Firefox, Opera, Chromium ili Internet Explorer.
+Korisnici unose jedinstveni lokator resursa (URL) kako bi pokazali na web-poslužitelj pomoću potpuno kvalificiranog naziva domene (FQDN) i puta do potrebnog resursa.
+Na primjer, za prikaz početne stranice web-mjesta Ubuntu korisnik će unijeti samo FQDN:
 www.ubuntu.com
-Najčešći protokol koji se koristi za prijenos web-stranica je protokol za prijenos hiper teksta (HTTP). Podržani su i protokoli kao što su Hyper Text Transfer Protocol over Secure Sockets Layer (HTTPS) i File Transfer Protocol (FTP), protokol za prijenos i preuzimanje datoteka.
-Apache Web Poslužitelji često se koriste u kombinaciji s modulom baze podataka MySQL, jezikom skriptiranja HyperText Preprocessor (PHP) i drugim popularnim jezicima skriptiranja kao što su Python i Perl. Ova konfiguracija nazvana je LAMP (Linux, Apache, MySQL i Perl/Python/PHP) i čini moćnu i robusnu platformu za razvoj i implementaciju web aplikacija.
+Najčešći protokol koji se koristi za prijenos web-stranica je protokol za prijenos hiper teksta (HTTP).
+Podržani su i protokoli kao što su Hyper Text Transfer Protocol over Secure Sockets Layer (HTTPS) i File Transfer Protocol (FTP), protokol za prijenos i preuzimanje datoteka.
+Apache Web Poslužitelji često se koriste u kombinaciji s modulom baze podataka MySQL, jezikom skriptiranja HyperText Preprocessor (PHP) i drugim popularnim jezicima skriptiranja kao što su Python i Perl.
+Ova konfiguracija nazvana je LAMP (Linux, Apache, MySQL i Perl/Python/PHP) i čini moćnu i robusnu platformu za razvoj i implementaciju web aplikacija.
