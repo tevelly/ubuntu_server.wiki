@@ -6,4 +6,12 @@
 PHP je dostupan u Ubuntu Linuxu. Za razliku od Pythona, koji je instaliran u osnovnom sustavu, PHP se mora dodati.   
 Da biste instalirali PHP i Apache PHP modul, u redak terminala možete unijeti sljedeću naredbu:  
 `apt install php libapache2-mod-php`  
-PHP skripte možete pokrenuti na preko terminala.  Da biste pokrenuli PHP skripte na terminalu, trebali biste instalirati php-cli paket. Da biste instalirali php-cli, možete unijeti sljedeću naredbu:
+PHP skripte možete pokrenuti na preko terminala.  
+Da biste pokrenuli PHP skripte na terminalu, trebali biste instalirati php-cli paket.  
+Da biste instalirali php-cli, možete unijeti sljedeću naredbu:  
+`sudo apt install php-cli`  
+PhP skripte možete izvršiti i bez instaliranja Apache PHP modula.  
+Da biste to postigli, trebali biste instalirati php-cgi paket putem ove naredbe:  
+`sudo apt install php-cgi`  
+Da biste koristili MySQL s PHP-om, trebali biste instalirati php-mysql paket, na sljedeći način:    
+`sudo apt install php-mysql`    
