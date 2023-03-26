@@ -38,5 +38,10 @@ Da biste provjerili instalaciju, možete pokrenuti sljedeću PHP php info skript
 `<?php`  
 `phpinfo();`  
 `?>`  
+Sadržaj možete spremiti u datoteku phpinfo.php i smjestiti ga u direktorij DocumentRoot web-poslužitelja Apache2.  
+Usmjeravanjem preglednika na http://hostname/phpinfo.php prikazat će se vrijednosti različitih PHP konfiguracijskih parametara.  
 
+
+Materijal preuzet sa stranice:
+[https://ubuntu.com/server/docs/programming-php](https://ubuntu.com/server/docs/programming-php)
 
