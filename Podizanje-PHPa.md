@@ -25,10 +25,18 @@ Slično tome, za korištenje PostgreSQL-a s PHP-om trebali biste instalirati php
 Ako ste instalirali libapache2-mod-php ili php-cgi pakete, PHP skripte možete pokrenuti iz svog web preglednika.  
 Ako ste instalirali php-cli paket, PHP skripte možete pokrenuti putem terminala.  
 Prema zadanim postavkama, kada je instaliran libapache2-mod-php, web-poslužitelj Apache 2 konfiguriran je za pokretanje PHP skripti pomoću ovog modula.  
-Provjerite postoje li datoteke /etc/apache2/mods-enabled/php8.*.conf i /etc/apache2/mods-enabled/php8.*.load.  
+Provjerite postoje li datoteke  
+* /etc/apache2/mods-enabled/php8.*.conf i 
+* /etc/apache2/mods-enabled/php8.*.load  
+
 Ako ne postoje, modul možete omogućiti pomoću naredbe a2enmod.  
 Nakon što instalirate pakete povezane s PHP-om i omogućite Apache PHP modul, trebali biste ponovno pokrenuti Apache2 web-poslužitelj za pokretanje PHP skripti pokretanjem sljedeće naredbe:  
 >**`sudo systemctl restart apache2.service`**  
 
 ## Testiranje  
+Da biste provjerili instalaciju, možete pokrenuti sljedeću PHP php info skriptu:  
+`<?php`  
+`phpinfo();`  
+`?>`  
+
 
