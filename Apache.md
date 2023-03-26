@@ -1,8 +1,9 @@
 # Podizanje Apache web servera i omogućavanje korisničkih web stranica
 
-1. Na stranicama:
-https://ubuntu.com/tutorials/install-and-configure-apache#3-creating-your-own-website
-proučiti kako se podiže Apache Web server
+1. Prije svega potrebno je ažurirati sustav  
+
+2. Instalirati Apache2 naredbom:  
+>**`sudo apt install apache2`**
 
 2. Po završetku potrebno je pokrenuti sljedeću naredbu:
 a2enmod userdir
