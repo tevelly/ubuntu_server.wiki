@@ -38,7 +38,7 @@ Da biste provjerili instalaciju, možete pokrenuti sljedeću PHP php info skript
 `<?php`  
 `phpinfo();`  
 `?>`  
-Sadržaj možete spremiti u datoteku phpinfo.php i smjestiti ga u direktorij DocumentRoot web-poslužitelja Apache2 (/var/www/html/).  
+Sadržaj možete spremiti u datoteku phpinfo.php i smjestiti ga u direktorij `/var/www/html/`  
 Usmjeravanjem preglednika na `http://hostname/phpinfo.php` prikazat će se vrijednosti različitih PHP konfiguracijskih parametara.  
 
 
