@@ -34,11 +34,11 @@ Nakon što instalirate pakete povezane s PHP-om i omogućite Apache PHP modul, t
 >**`sudo systemctl restart apache2.service`**  
 
 ## Testiranje  
-Da biste provjerili instalaciju, možete pokrenuti sljedeću PHP php info skriptu:  
+Da biste provjerili instalaciju, možete pokrenuti sljedeću PHP info skriptu:  
 `<?php`  
 `phpinfo();`  
 `?>`  
-Sadržaj možete spremiti u datoteku phpinfo.php i smjestiti ga u direktorij `/var/www/html/`  
+Sadržaj možete spremiti u datoteku phpinfo.php i .php datoteku u direktorij `/var/www/html/`  
 Usmjeravanjem preglednika na `http://hostname/phpinfo.php` prikazat će se vrijednosti različitih PHP konfiguracijskih parametara.  
 
 
