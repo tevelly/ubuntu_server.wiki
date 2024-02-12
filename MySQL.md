@@ -52,9 +52,13 @@ Provjerite nakon istalacije da li je pokrenut MySQL server!
 Ove naredbe će instalirati i pokrenuti MySQL, ali neće od vas tražiti da postavite lozinku ili napravite bilo kakve druge promjene konfiguracije. Budući da ovo ostavlja vašu instalaciju MySQL nesigurnom, ovo ćemo riješiti sljedeće.
 
 ## Korak 2 – Konfiguracija MySQL servera
+Za nove instalacije MySQL-a, trebali biste pokrenuti uključenu sigurnosnu skriptu sustava za upravljanje bazom podataka. Ova skripta mijenja neke manje sigurne zadane opcije za stvari kao što su onemogućavanje udaljenih prijava root korisnika i uklanjanje oglednih (već predefiniranih od sustava) korisnika.
 
 
 
+<span style="color:red"> Upozorenje: od srpnja 2022. pojavit će se pogreška kada pokrenete skriptu mysql_secure_installation bez daljnje konfiguracije. Razlog je taj što će ova skripta pokušati postaviti lozinku za korijenski MySQL račun instalacije, ali prema zadanim postavkama na Ubuntu instalacijama ovaj račun nije konfiguriran za povezivanje pomoću lozinke.</span> 
+
+Prije srpnja 2022. ova bi skripta tiho otkazivala nakon pokušaja postavljanja lozinke root računa i nastavljanja s ostalim upitima. Međutim, od ovog pisanja skripta će vratiti sljedeću pogrešku nakon što unesete i potvrdite lozinku:
 
 
 
