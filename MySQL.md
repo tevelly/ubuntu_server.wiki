@@ -56,9 +56,34 @@ Za nove instalacije MySQL-a, trebali biste pokrenuti uključenu sigurnosnu skrip
 
 
 
-<span style="color:red"> Upozorenje: od srpnja 2022. pojavit će se pogreška kada pokrenete skriptu mysql_secure_installation bez daljnje konfiguracije. Razlog je taj što će ova skripta pokušati postaviti lozinku za korijenski MySQL račun instalacije, ali prema zadanim postavkama na Ubuntu instalacijama ovaj račun nije konfiguriran za povezivanje pomoću lozinke.</span> 
+### Upozorenje:
+od srpnja 2022. pojavit će se pogreška kada pokrenete skriptu mysql_secure_installation bez daljnje konfiguracije. Razlog je taj što će ova skripta pokušati postaviti lozinku za korijenski MySQL račun instalacije, ali prema zadanim postavkama na Ubuntu instalacijama ovaj račun nije konfiguriran za povezivanje pomoću lozinke.
 
 Prije srpnja 2022. ova bi skripta tiho otkazivala nakon pokušaja postavljanja lozinke root računa i nastavljanja s ostalim upitima. Međutim, od ovog pisanja skripta će vratiti sljedeću pogrešku nakon što unesete i potvrdite lozinku:
+
+> `Output... 
+
+> `Failed! Error: SET PASSWORD has no significance for user 'root'@'localhost' as the authentication method used doesn't store authentication data in the MySQL server. Please consider using ALTER USER instead if you want to change authentication parameters.`
+
+> `New password:`
+
+Budući da skripta mysql_secure_installation izvodi niz drugih radnji koje su korisne za očuvanje sigurnosti vaše MySQL instalacije, preporučuje se da je pokrenete prije nego što počnete koristiti MySQL za upravljanje svojim podacima. Da biste izbjegli ulazak u ovu rekurzivnu petlju, prvo ćete morati prilagoditi način autentifikacije vašeg root MySQL korisnika.`
+Otvorite MySQL promp:`
+
+$ sudo mysql
+
+Zatim pokrenite sljedeću naredbu ALTER USER da promijenite metodu provjere autentičnosti root korisnika u onu koja koristi lozinku. Sljedeći primjer mijenja metodu provjere autentičnosti u mysql_native_password:
+
+mysql> ALTER USER 'root'@'localhost' IDENTIFIED WITH mysql_native_password BY 'password';
+
+Nakon što napravite ovu promjenu, izađite iz MySQL upita:
+
+mysql> exit
+
+Nakon toga možete pokrenuti skriptu mysql_secure_installation bez problema.
+
+Pokrenite sigurnosnu skriptu sa sudo:
+sudo mysql_secure_installation
 
 
 
