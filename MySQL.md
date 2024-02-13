@@ -236,3 +236,15 @@ Ispod je primjer izlaza:
 > `Uptime:                 2 hours 31 min 57 sec `   
 
 > `Threads: 2  Questions: 25  Slow queries: 0  Opens: 160  Flush tables: 3  Open tables: 79  Queries per second avg: 0.000`
+
+To znači da je MySQL spreman i radi.
+
+
+## MySQL 8.xx osnovne konfiguracijske datoteke i portovi:
+1. **mysql.service** – naziv usluge. Možete ga kontrolirati pomoću sljedeće naredbe systemctl:    
+> **`sudo systemctl start mysql.service`**    
+> **`sudo systemctl stop mysql.service`**    
+> **`sudo systemctl restart mysql.service`**    
+> **`sudo systemctl status mysql.service`**    
+2. /etc/mysql/ - glavni konfiguracijski direktorij MySQL poslužitelja.    
+3. /etc/mysql/my.cnf - konfiguracijska datoteka MySQL poslužitelja baze podataka. Uredite .my.cnf ($HOME/.my.cnf) da postavite opcije specifične za korisnika. Dodatne postavke koje se mogu nadjačati iz sljedeća dva direktorija:
