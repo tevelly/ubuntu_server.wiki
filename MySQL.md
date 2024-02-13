@@ -224,14 +224,13 @@ Za dodatnu provjeru, možete se pokušati povezati s bazom podataka pomoću alat
 
 Ispod je primjer izlaza:
 > `Output`    
-> `mysqladmin  Ver 8.0.28-0ubuntu4 for Linux on x86_64 ((Ubuntu))`
+> `mysqladmin  Ver 8.0.28-0ubuntu4 for Linux on x86_64 ((Ubuntu))`    
 > `Copyright (c) 2000, 2022, Oracle and/or its affiliates.`
 
-> `Oracle is a registered trademark of Oracle Corporation and/or its affiliates. Other names may be trademarks of their respective`
-> `owners.`
+> `Oracle is a registered trademark of Oracle Corporation and/or its affiliates. Other names may be trademarks of their respective owners.`
 
 > `Server version          8.0.28-0ubuntu4`    
-> `Protocol version        10    `
+> `Protocol version        10`    
 > `Connection              Localhost via UNIX socket`    
 > `UNIX socket             /var/run/mysqld/mysqld.sock`    
 > `Uptime:                 2 hours 31 min 57 sec `   
