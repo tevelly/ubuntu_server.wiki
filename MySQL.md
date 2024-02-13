@@ -204,18 +204,15 @@ Na kraju, testirajmo MySQL instalaciju.
 
 ### Korak 4 – Testiranje MySQL
 
-Bez obzira na to kako ste ga instalirali, MySQL se trebao pokrenuti automatski. Da biste to testirali, provjerite njegov status.
+Bez obzira na to kako ste ga instalirali, MySQL se trebao pokrenuti automatski. Da biste to testirali, provjerite njegov status.    
 `● mysql.service - MySQL Community Server`
-
 `     Loaded: loaded (/lib/systemd/system/mysql.service; enabled; vendor preset: enabled)`
-
 `     Active: active (running) since Mon 2022-04-11 16:04:39 UTC; 2h 36min ago`
-
 `    Process: 2593 ExecStartPre=/usr/share/mysql/mysql-systemd-start pre (code=exited, status=0/SUCCESS)`    
 `   Main PID: 2601 (mysqld)`    
 `     Status: "Server is operational"`    
-      `Tasks: 38 (limit: 1119)`    
-     `Memory: 354.3M`    
-        `CPU: 19.944s`    
-     `CGroup: /system.slice/mysql.service`    
-             `└─2601 /usr/sbin/mysqld`    
+`      Tasks: 38 (limit: 1119)`    
+`     Memory: 354.3M`    
+`        CPU: 19.944s`    
+`     CGroup: /system.slice/mysql.service`    
+`             └─2601 /usr/sbin/mysqld`    
