@@ -216,3 +216,25 @@ Bez obzira na to kako ste ga instalirali, MySQL se trebao pokrenuti automatski. 
 `        CPU: 19.944s`    
 `     CGroup: /system.slice/mysql.service`    
 `             └─2601 /usr/sbin/mysqld`    
+
+Ako MySQL nije pokrenut, možete ga pokrenuti.
+
+Za dodatnu provjeru, možete se pokušati povezati s bazom podataka pomoću alata mysqladmin, koji je klijent koji vam omogućuje pokretanje administrativnih naredbi. Na primjer, ova naredba kaže da se povežete kao MySQL korisnik pod imenom sammy (-u sammy), zatražite lozinku (-p) i vratite verziju. Obavezno promijenite sammy u ime vašeg posvećenog MySQL korisnika i unesite lozinku tog korisnika kada se to od vas zatraži:
+> **`$ sudo mysqladmin -p -u sammy version`**
+
+Ispod je primjer izlaza:
+Output
+mysqladmin  Ver 8.0.28-0ubuntu4 for Linux on x86_64 ((Ubuntu))
+Copyright (c) 2000, 2022, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Server version          8.0.28-0ubuntu4
+Protocol version        10
+Connection              Localhost via UNIX socket
+UNIX socket             /var/run/mysqld/mysqld.sock
+Uptime:                 2 hours 31 min 57 sec
+
+Threads: 2  Questions: 25  Slow queries: 0  Opens: 160  Flush tables: 3  Open tables: 79  Queries per second avg: 0.000
