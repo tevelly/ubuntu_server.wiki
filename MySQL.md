@@ -242,9 +242,5 @@ To znači da je MySQL spreman i radi.
 
 ## MySQL 8.xx osnovne konfiguracijske datoteke i portovi:
 1. **mysql.service** – naziv usluge. Možete ga kontrolirati pomoću sljedeće naredbe systemctl:    
-> **`sudo systemctl start mysql.service`**    
-> **`sudo systemctl stop mysql.service`**    
-> **`sudo systemctl restart mysql.service`**    
-> **`sudo systemctl status mysql.service`**    
-2. /etc/mysql/ - glavni konfiguracijski direktorij MySQL poslužitelja.    
-3. /etc/mysql/my.cnf - konfiguracijska datoteka MySQL poslužitelja baze podataka. Uredite .my.cnf ($HOME/.my.cnf) da postavite opcije specifične za korisnika. Dodatne postavke koje se mogu nadjačati iz sljedeća dva direktorija:
+1. /etc/mysql/ - glavni konfiguracijski direktorij MySQL poslužitelja.    
+1. /etc/mysql/my.cnf - konfiguracijska datoteka MySQL poslužitelja baze podataka. Uredite .my.cnf ($HOME/.my.cnf) da postavite opcije specifične za korisnika. Dodatne postavke koje se mogu nadjačati iz sljedeća dva direktorija:
