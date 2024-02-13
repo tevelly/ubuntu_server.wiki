@@ -170,5 +170,52 @@ Imate nekoliko opcija kada je riječ o odabiru dodatka za autentifikaciju vašeg
 
 Kao alternativu, možete u potpunosti izostaviti dio sintakse WITH authentication_plugin kako bi se korisnik autentificirao pomoću MySQL-ovog zadanog dodatka, caching_sha2_password. MySQL dokumentacija preporučuje ovaj dodatak za korisnike koji se žele prijaviti s lozinkom zbog njegovih jakih sigurnosnih značajki.
 
-Run the following command to create a user that authenticates with caching_sha2_password. Be sure to change to your preferred username and to a strong password of your choosing:
+Izvedite sljedeću naredbu za kreiranje korisnika koji se autentificira pomoću caching_sha2_password. Obavezno promijenite svoje željeno korisničko ime i jaku lozinku po svom izboru:
 
+> `mysql> CREATE USER 'sammy'@'localhost' IDENTIFIED BY 'password';`
+
+Vrijednost PRIVILEGE u ovom primjeru sintakse definira radnje koje korisnik smije izvesti na navedenoj bazi podataka i tablici. Možete dodijeliti više privilegija istom korisniku u jednoj naredbi odvajajući ih zarezom. Također možete dodijeliti privilegije korisniku globalno unosom zvjezdica (*) umjesto imena baze podataka i tablice. U SQL-u, zvjezdice su posebni znakovi koji se koriste za predstavljanje "svih" baza podataka ili tablica.
+
+Za ilustraciju, sljedeća naredba daje korisniku globalne privilegije za STVARANJE, MIJENJENJE i ISPUŠTANJE baza podataka, tablica i korisnika, kao i moć za UMETANJE, AŽURIRANJE i BRISANJE podataka iz bilo koje tablice na poslužitelju. Također korisniku daje mogućnost postavljanja upita podacima pomoću SELECT, stvaranja stranih ključeva pomoću ključne riječi REFERENCES i izvođenja FLUSH operacija s privilegijom RELOAD. Međutim, korisnicima biste trebali dodijeliti samo ona dopuštenja koja su im potrebna, stoga slobodno prilagodite vlastite korisničke privilegije prema potrebi.
+
+Pokrenite ovu naredbu GRANT, zamjenjujući sammy svojim imenom MySQL korisnika, kako biste svom korisniku dodijelili ove privilegije:
+> `mysql> GRANT CREATE, ALTER, DROP, INSERT, UPDATE, INDEX, DELETE, SELECT, REFERENCES, RELOAD on *.* TO 'sammy'@'localhost' WITH GRANT OPTION;`
+
+Imajte na umu da ova izjava također uključuje WITH GRANT OPCIJU. To će omogućiti vašem MySQL korisniku da dodijeli sva dopuštenja koja ima drugim korisnicima sustava.
+
+### Upozorenje: 
+Neki korisnici će možda htjeti dodijeliti svom MySQL korisniku povlasticu SVE POVLASTI, koja će im dati široke povlastice superkorisnika slične povlasticama root korisnika, na primjer:
+> `mysql> GRANT ALL PRIVILEGES ON *.* TO 'sammy'@'localhost' WITH GRANT OPTION;`
+
+Takve široke privilegije ne bi se trebale dodijeliti olako, jer će svatko s pristupom ovom MySQL korisniku imati potpunu kontrolu nad svakom bazom podataka na poslužitelju.
+
+Nakon toga, dobra je praksa pokrenuti naredbu FLUSH PRIVILEGES. Ovo će osloboditi svu memoriju koju je poslužitelj predmemorirao kao rezultat prethodnih naredbi CREATE USER i GRANT:
+> `mysql> FLUSH PRIVILEGES;`
+
+Tada možete izaći iz MySQL klijenta:
+> `mysql> exit`
+
+Ubuduće, da biste se prijavili kao vaš novi MySQL korisnik, trebali biste koristiti naredbu poput sljedeće:
+> `$ mysql -u sammy -p`
+
+Oznaka -p će uzrokovati da MySQL klijent od vas zatraži lozinku vašeg MySQL korisnika kako bi se autentificirao.
+
+Na kraju, testirajmo MySQL instalaciju.
+
+### Korak 4 – Testiranje MySQL
+
+Bez obzira na to kako ste ga instalirali, MySQL se trebao pokrenuti automatski. Da biste to testirali, provjerite njegov status.
+`● mysql.service - MySQL Community Server`
+
+`     Loaded: loaded (/lib/systemd/system/mysql.service; enabled; vendor preset: enabled)`
+
+`     Active: active (running) since Mon 2022-04-11 16:04:39 UTC; 2h 36min ago`
+
+`    Process: 2593 ExecStartPre=/usr/share/mysql/mysql-systemd-start pre (code=exited, status=0/SUCCESS)`
+`   Main PID: 2601 (mysqld)`
+`     Status: "Server is operational"`
+      `Tasks: 38 (limit: 1119)`
+     `Memory: 354.3M`
+        `CPU: 19.944s`
+     `CGroup: /system.slice/mysql.service`
+             `└─2601 /usr/sbin/mysqld`
