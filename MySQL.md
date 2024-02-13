@@ -159,5 +159,16 @@ U Ubuntu sustavima koji pokreću MySQL 5.7 (i novije verzije), root MySQL korisn
 Ako ste instalirali MySQL drugim načinom i omogućili autentifikaciju lozinkom za root, morat ćete koristiti drugu naredbu za pristup MySQL ljusci. Sljedeće će pokrenuti vaš MySQL klijent s uobičajenim korisničkim povlasticama, a administratorske povlastice unutar baze podataka dobit ćete samo autentifikacijom:
 > **`$ mysql -u root -p`**
 
+Nakon što dobijete pristup MySQL promptu, možete stvoriti novog korisnika s naredbom CREATE USER. 
 
+Oni slijede ovu opću sintaksu:
+> `mysql> CREATE USER 'username'@'host' IDENTIFIED WITH authentication_plugin BY 'password';`
+
+Nakon CREATE USER navedite korisničko ime. Nakon toga odmah slijedi znak @, a zatim naziv hosta s kojeg će se ovaj korisnik spojiti. Ako ovom korisniku planirate pristupiti samo lokalno s vašeg Ubuntu poslužitelja, možete navesti localhost. Stavljanje korisničkog imena i hosta u jednostruke navodnike nije uvijek potrebno, ali to može pomoći u sprječavanju pogrešaka.
+
+Imate nekoliko opcija kada je riječ o odabiru dodatka za autentifikaciju vašeg korisnika. Prethodno spomenuti dodatak auth_socket može biti prikladan jer pruža snažnu sigurnost bez potrebe da valjani korisnici unesu lozinku za pristup bazi podataka. Ali također sprječava udaljene veze, što može zakomplicirati stvari kada vanjski programi trebaju komunicirati s MySQL-om.
+
+Kao alternativu, možete u potpunosti izostaviti dio sintakse WITH authentication_plugin kako bi se korisnik autentificirao pomoću MySQL-ovog zadanog dodatka, caching_sha2_password. MySQL dokumentacija preporučuje ovaj dodatak za korisnike koji se žele prijaviti s lozinkom zbog njegovih jakih sigurnosnih značajki.
+
+Run the following command to create a user that authenticates with caching_sha2_password. Be sure to change to your preferred username and to a strong password of your choosing:
 
