@@ -83,11 +83,81 @@ Nakon što napravite ovu promjenu, izađite iz MySQL upita:
 Nakon toga možete pokrenuti skriptu mysql_secure_installation bez problema.
 
 Pokrenite sigurnosnu skriptu sa sudo:
-> `sudo mysql_secure_installation`
+> **`sudo mysql_secure_installation`**
+
+Ovo će vas provesti kroz niz upita u kojima možete napraviti neke promjene u sigurnosnim opcijama vaše MySQL instalacije. Prvi upit će vas pitati želite li postaviti Validate Password Plugin, koji se može koristiti za testiranje snage lozinki novih MySQL korisnika prije nego što se procijene valjanom.
+
+Ako odlučite postaviti Validate Password Plugin, svaki MySQL korisnik kojeg stvorite i koji se autentificira lozinkom morat će imati lozinku koja zadovoljava pravila koja odaberete:
+
+> `Output`
+
+> `Securing the MySQL server deployment.`
+
+> `Connecting to MySQL using a blank password.`
+
+> `VALIDATE PASSWORD COMPONENT can be used to test passwords`
+
+> `and improve security. It checks the strength of password`
+
+> `and allows the users to set only those passwords which are`
+
+> `secure enough. Would you like to setup VALIDATE PASSWORD component?`
+
+> `Press y|Y for Yes, any other key for No: Y`
+
+> `There are three levels of password validation policy:`
+
+> `LOW    Length >= 8`
+
+> `MEDIUM Length >= 8, numeric, mixed case, and special characters`
+
+> `STRONG Length >= 8, numeric, mixed case, special characters and dictionary file`
+
+> `Please enter 0 = LOW, 1 = MEDIUM and 2 = STRONG:`
+
+>  `2`
+
+Bez obzira odlučite li postaviti Validate Password Plugin, sljedeći upit bit će postavljanje lozinke za MySQL root korisnika. Unesite i potvrdite sigurnu lozinku po svom izboru:
+
+> `Output`
+
+> `Please set the password for root here.`
+
+
+> `New password:`
+
+> `Re-enter new password:`
+
+
+Imajte na umu da iako ste postavili lozinku za root MySQL korisnika, ovaj korisnik trenutno nije konfiguriran za autentifikaciju lozinkom prilikom povezivanja na MySQL ljusku.
+
+Ako ste koristili Validate Password Plugin, primit ćete povratne informacije o snazi ​​vaše nove lozinke. Tada će skripta pitati želite li nastaviti s lozinkom koju ste upravo unijeli ili želite unijeti novu. Pod pretpostavkom da ste zadovoljni snagom zaporke koju ste upravo unijeli, unesite Y za nastavak skripte:
+> `Output`
+> `Estimated strength of the password: 100`
+> `Do you wish to continue with the password provided?(Press y|Y for Yes, any other key for No) : Y`
+
+Odatle možete pritisnuti Y, a zatim ENTER kako biste prihvatili zadane postavke za sva sljedeća pitanja. Ovo će ukloniti neke anonimne korisnike i testnu bazu podataka, onemogućiti udaljene root prijave i učitati ova nova pravila tako da MySQL odmah poštuje promjene koje ste napravili.
+
+### Napomena: 
+Kada se sigurnosna skripta završi, možete ponovno otvoriti MySQL i promijeniti metodu provjere autentičnosti root korisnika natrag na zadanu, auth_socket. Za autentifikaciju kao root MySQL korisnik pomoću lozinke, pokrenite ovu naredbu:
+> `mysql -u root -p`
+
+Zatim se vratite na korištenje zadane metode provjere autentičnosti pomoću ove naredbe:
+> `mysql> ALTER USER 'root'@'localhost' IDENTIFIED WITH auth_socket;`
+
+To će značiti da se ponovno možete spojiti na MySQL kao vaš root korisnik pomoću naredbe sudo mysql.
+
+Kada skripta završi, vaša instalacija MySQL-a bit će osigurana. Sada možete prijeći na stvaranje namjenskog korisnika baze podataka s MySQL klijentom.
+
+## Korak 3 – Stvaranje namjenskog MySQL korisnika i dodjela prava
+Nakon instalacije, MySQL stvara root korisnički račun koji možete koristiti za upravljanje bazom podataka. Ovaj korisnik ima sve privilegije nad MySQL poslužiteljem, što znači da ima potpunu kontrolu nad svakom bazom podataka, tablicom, korisnikom i tako dalje. Zbog toga je najbolje izbjegavati korištenje ovog računa izvan administrativnih funkcija. Ovaj korak opisuje kako koristiti root MySQL korisnika za stvaranje novog korisničkog računa i dodjeljivanje privilegija.
+
+U Ubuntu sustavima koji pokreću MySQL 5.7 (i novije verzije), root MySQL korisnik je postavljen za autentifikaciju pomoću dodatka auth_socket prema zadanim postavkama umjesto pomoću lozinke. Ovaj dodatak zahtijeva da ime korisnika operacijskog sustava koji poziva MySQL klijent odgovara imenu MySQL korisnika navedenog u naredbi, tako da morate pozvati mysql sa sudo privilegijama da biste dobili pristup root MySQL korisniku:
+> **`$ sudo mysql`**
+
+### Napomena: 
+Ako ste instalirali MySQL drugim načinom i omogućili autentifikaciju lozinkom za root, morat ćete koristiti drugu naredbu za pristup MySQL ljusci. Sljedeće će pokrenuti vaš MySQL klijent s uobičajenim korisničkim povlasticama, a administratorske povlastice unutar baze podataka dobit ćete samo autentifikacijom:
+> **`$ mysql -u root -p`**
 
 
 
-
-
-### Prikaz svih baza na serveru
->**`SHOW DATABASES;`**
