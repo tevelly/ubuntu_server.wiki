@@ -165,6 +165,7 @@ Oni slijede ovu opću sintaksu:
 > `mysql> CREATE USER 'username'@'host' IDENTIFIED WITH authentication_plugin BY 'password';`
 
 Nakon CREATE USER navedite korisničko ime. Nakon toga odmah slijedi znak @, a zatim naziv hosta s kojeg će se ovaj korisnik spojiti. Ako ovom korisniku planirate pristupiti samo lokalno s vašeg Ubuntu poslužitelja, možete navesti localhost. Stavljanje korisničkog imena i hosta u jednostruke navodnike nije uvijek potrebno, ali to može pomoći u sprječavanju pogrešaka.
+Localhost omogućava pristup sa localhost-a, dok % omogućava pristup sa svih lokacija. 
 
 Imate nekoliko opcija kada je riječ o odabiru dodatka za autentifikaciju vašeg korisnika. Prethodno spomenuti dodatak auth_socket može biti prikladan jer pruža snažnu sigurnost bez potrebe da valjani korisnici unesu lozinku za pristup bazi podataka. Ali također sprječava udaljene veze, što može zakomplicirati stvari kada vanjski programi trebaju komunicirati s MySQL-om.
 
