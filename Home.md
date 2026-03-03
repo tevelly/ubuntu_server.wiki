@@ -1,1 +1,0 @@
-# Stranice kreirane za predmet Poslužiteljski operacijski sustavi
