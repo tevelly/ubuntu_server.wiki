@@ -1,3 +1,5 @@
+># 1. Stvaranje i pokretanje prve skripte ljuske basha
+
 ### *Napravite prvi korak prema skriptiranju ljuske. Saznajte što je potrebno za stvaranje jednostavne skripte za zabavu i kako je pokrenuti.*
 
 ### Ako to morate učiniti više puta, automatizirajte ga! 
